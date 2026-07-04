@@ -11,6 +11,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { BankLayout } from "@/components/BankLayout";
+import { AIAssistant } from "@/components/AIAssistant";
+import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -77,11 +80,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Aria Bank — AI-first Net Banking" },
+      { name: "description", content: "Modern net banking with an AI concierge that navigates and completes tasks for you." },
+      { name: "author", content: "Aria Bank" },
+      { property: "og:title", content: "Aria Bank — AI-first Net Banking" },
+      { property: "og:description", content: "Chat with Aria, your AI banker, to transfer money, update limits, freeze cards and more." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -119,8 +122,11 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <BankLayout>
+        <Outlet />
+      </BankLayout>
+      <AIAssistant />
+      <Toaster />
     </QueryClientProvider>
   );
 }
